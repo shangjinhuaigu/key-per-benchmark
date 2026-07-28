@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "subject": "P-001 key-per lightweight access control model",
+    "method": "synthetic benchmark (Python standard library, re-implements require/forbid dual-type decision)",
+    "runtime": "clean Linux server (Ubuntu 24.04, Python 3.12.3, 4 cores) — re-run 2026-07-28",
+    "real_code_touched": false,
+    "seed": 20260727
+  },
+  "E1_micro_latency": [
+    { "K": 16, "keyper_ns_per_check": 81.55 },
+    { "K": 64, "keyper_ns_per_check": 78.28 },
+    { "K": 256, "keyper_ns_per_check": 78.91 },
+    { "K": 1024, "keyper_ns_per_check": 80.12 },
+    { "K": 4096, "keyper_ns_per_check": 84.23 }
+  ],
+  "E2_macro": [
+    { "N": 100, "effective_size": 15, "build_ms": 0.002, "ns_per_check": 73.9, "checks_per_sec": 13531433 },
+    { "N": 500, "effective_size": 48, "build_ms": 0.004, "ns_per_check": 69.88, "checks_per_sec": 14309662 },
+    { "N": 1000, "effective_size": 97, "build_ms": 0.007, "ns_per_check": 75.49, "checks_per_sec": 13247445 },
+    { "N": 5000, "effective_size": 928, "build_ms": 0.094, "ns_per_check": 72.72, "checks_per_sec": 13751384 },
+    { "N": 10000, "effective_size": 500, "build_ms": 0.046, "ns_per_check": 71.03, "checks_per_sec": 14079529 }
+  ],
+  "E3_fair": {
+    "N": 1000,
+    "n_forbid_permissions": 72,
+    "forbid_ratio_pct": 7.2,
+    "effective_size": 146,
+    "scenario_A_same_work": {
+      "keyper_grant_only_ns": 53.19,
+      "rbac_grant_only_ns": 55.31,
+      "overhead_pct": -3.8
+    },
+    "scenario_B_same_capability": {
+      "keyper_full_ns": 75.45,
+      "rbac_with_deny_ns": 78.92,
+      "overhead_pct": -4.4
+    },
+    "note": "Scenario A strips forbid interference, both 1 lookup, verifies keyword mechanism itself matches RBAC speed; Scenario B both with negative permission (2 lookups) verifies key-per and RBAC-with-deny are same order under equal capability. The original \"key-per 53% slower\" was caused by the RBAC baseline lacking negative permissions; this fair comparison corrects it."
+  },
+  "E4_cache_ablation": {
+    "user_effective_size": 142,
+    "warm_total_ms": 3.78,
+    "cold_total_ms": 500.31,
+    "warm_ns_per_check": 75.6,
+    "cold_ns_per_check": 10006.15,
+    "speedup_x": 132.4
+  }
+}
