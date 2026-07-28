@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the associated paper."
+title: "key-per Benchmark: synthetic evaluation of a metadata-driven lightweight access control model"
+authors:
+  - family-names: "Liu"
+    given-names: "Peng"
+    orcid: "https://orcid.org/0009-0008-6583-5435"
+repository-code: "https://github.com/shangjinhuaigu/key-per-benchmark"
+license: MIT
+keywords:
+  - access control
+  - RBAC
+  - lightweight
+  - benchmark
+  - permission keyword
+  - tag-based authorization

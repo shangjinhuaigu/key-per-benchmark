@@ -30,6 +30,10 @@ All datasets are **synthetic**; no real or proprietary data are used. The
 model semantics are re-implemented in the Python standard library, fully
 isolated from any production system, and reproducible on any machine.
 
+## Authors
+- **Peng Liu** — ORCID: [https://orcid.org/0009-0008-6583-5435](https://orcid.org/0009-0008-6583-5435)
+  Corresponding author of the associated paper (*Information and Software Technology*, under review).
+
 ## License
 MIT — see [LICENSE](LICENSE).
 
